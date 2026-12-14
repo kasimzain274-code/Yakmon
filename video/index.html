@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Yakmon — promo render stage</title>
+<style>
+@font-face{font-family:Inter;font-weight:500;src:url(node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+@font-face{font-family:Anton;font-weight:400;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Cormorant;font-weight:500;src:url(node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2)}
+@font-face{font-family:Cormorant;font-weight:500;font-style:italic;src:url(node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2)}
+@font-face{font-family:Manrope;font-weight:400;src:url(node_modules/@fontsource/manrope/files/manrope-latin-400-normal.woff2)}
+@font-face{font-family:Manrope;font-weight:600;src:url(node_modules/@fontsource/manrope/files/manrope-latin-600-normal.woff2)}
+@font-face{font-family:Amiri;font-weight:400;src:url(node_modules/@fontsource/amiri/files/amiri-arabic-400-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+body{font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;overflow:hidden;background:#000}
+#gl{position:absolute;inset:0;width:1920px;height:1080px}
+.scene{position:absolute;inset:0;perspective:1400px;perspective-origin:50% 50%;overflow:hidden;visibility:hidden}
+.rig{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.rig > *{position:absolute;transform-style:preserve-3d}
+.c{transform:translate(-50%,-50%)}
+/* --- captions: real 3D extruded words --- */
+.cap{position:absolute;transform-style:preserve-3d;white-space:nowrap;font-weight:700;letter-spacing:-.02em;line-height:1.08}
+.cap .ln{display:block;transform-style:preserve-3d}
+.cap .w{display:inline-block;transform-style:preserve-3d;will-change:transform,filter,opacity;margin-right:.24em}
+.cap .w:last-child{margin-right:0}
+.x3d{color:#fff;text-shadow:0 1px 0 #e4e4e4,0 2px 0 #cfcfcf,0 3px 0 #b9b9b9,0 4px 0 #a2a2a2,0 5px 0 #8a8a8a,0 6px 0 #747474,0 8px 3px rgba(0,0,0,.35),0 14px 28px rgba(0,0,0,.45)}
+.gold{color:#f2d391;text-shadow:0 1px 0 #ddb874,0 2px 0 #c9a25c,0 3px 0 #b48c48,0 4px 0 #9d7738,0 5px 0 #86632b,0 6px 0 #6e5020,0 8px 3px rgba(0,0,0,.35),0 14px 28px rgba(0,0,0,.45)}
+.ink{color:#121110;text-shadow:0 1px 0 #2c2925,0 2px 0 #3a3631,0 3px 0 #4a453e,0 6px 12px rgba(0,0,0,.18)}
+.flat{text-shadow:0 4px 18px rgba(0,0,0,.35)}
+.grey{color:#8e8e93}
+.anton{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.005em;line-height:.92;text-transform:uppercase}
+.serif{font-family:Cormorant,Georgia,serif;font-weight:500;letter-spacing:0}
+.caret{display:inline-block;width:3px;height:1em;background:currentColor;vertical-align:-0.12em;margin-left:2px}
+svg.defs{position:absolute;width:0;height:0}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" width="1920" height="1080"></canvas>
+</div>
+<svg class="defs" id="defs" xmlns="http://www.w3.org/2000/svg"></svg>
+<script type="module" src="main.js"></script>
+</body>
+</html>
